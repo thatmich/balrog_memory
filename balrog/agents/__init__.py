@@ -8,6 +8,7 @@ from .few_shot import FewShotAgent
 from .naive import NaiveAgent
 from .rag import RAGAgent
 from .robust_naive import RobustNaiveAgent
+from .memory import MemoryAgent
 from .robust_cot import RobustCoTAgent
 
 
@@ -55,6 +56,8 @@ class AgentFactory:
             return FewShotAgent(client_factory, prompt_builder, self.config.agent.max_icl_history)
         elif self.config.agent.type == "rag":
             return RAGAgent(client_factory, prompt_builder)
+        elif self.config.agent.type == "memory":
+            return MemoryAgent(client_factory, prompt_builder)
         elif self.config.agent.type == "robust_naive":
             return RobustNaiveAgent(client_factory, prompt_builder)
         elif self.config.agent.type == "robust_cot":

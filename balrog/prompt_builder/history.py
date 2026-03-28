@@ -36,6 +36,7 @@ class HistoryPromptBuilder:
         self._last_short_term_obs = None  # To store the latest short-term observation
         self.previous_reasoning = None
         self.max_cot_history = max_cot_history
+        self.persistent_memory = None
 
     def update_instruction_prompt(self, instruction: str):
         """Set the system-level instruction prompt."""
@@ -75,6 +76,7 @@ class HistoryPromptBuilder:
     def reset(self):
         """Clear the event history."""
         self._events.clear()
+        self.persistent_memory = None
 
     def get_prompt(self, icl_episodes=False) -> List[Message]:
         """Generate a list of Message objects representing the prompt.
@@ -86,6 +88,9 @@ class HistoryPromptBuilder:
 
         if self.system_prompt and not icl_episodes:
             messages.append(Message(role="user", content=self.system_prompt))
+
+        if self.persistent_memory:
+            messages.append(Message(role="user", content=f"Your current memory:\n{self.persistent_memory}"))
 
         # Determine which text observations to include
         text_needed = self.max_text_history
